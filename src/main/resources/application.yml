@@ -1,0 +1,28 @@
+spring:
+  ai:
+    openai:
+      api-key: ${OPENAI_API_KEY}
+      chat:
+        options:
+          model: gpt-4
+          temperature: 0.7
+          max-tokens: 1000
+          stream: true
+
+server:
+  port: 9191
+
+logging:
+  level:
+    org.springframework.ai: DEBUG
+    com.example.springaidemo: DEBUG
+    reactor.netty: INFO
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: always
